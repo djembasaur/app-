@@ -1,1 +1,108 @@
-<!doctype html><html lang="sr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14283e"><link rel="manifest" href="manifest.json"><title>Kartice – prezentacioni demo</title><style>*{box-sizing:border-box}body{margin:0;background:#14283e;font:16px Arial,sans-serif;color:#344154}header{padding:18px 18px;color:#c4eb42}h2{margin:12px 0}main{background:#fafafa;border-radius:22px 22px 0 0;padding:20px;min-height:64vh}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer} .row{display:flex;gap:14px;text-align:left;width:100%;padding:18px 0;align-items:center}.mini{width:90px;height:56px;border-radius:5px;padding:7px;font-size:10px;flex-shrink:0}.green{background:#b5e900}.blue{background:#bedce5}.black{background:linear-gradient(130deg,#383b40,#101114);color:#fff}.card{border-radius:12px;padding:20px;aspect-ratio:1.65;display:flex;flex-direction:column;justify-content:space-between}.mc{display:inline-block;float:right}.mc i{display:inline-block;width:22px;height:22px;border-radius:50%;background:#eb4936}.mc i+i{background:#f5a124;margin-left:-9px;opacity:.9}.badge{font-size:12px;background:#d9edac;color:#283c25;padding:6px;border-radius:5px;display:inline-block}.panel{padding:16px 0;border-bottom:1px solid #ddd}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px;margin:20px 0}.circle{display:grid;place-items:center;background:#35465a;color:#c4eb42;border-radius:50%;width:44px;height:44px;margin:0 auto 8px}nav{background:#fafafa;display:flex;justify-content:space-around;padding:16px 4px;font-size:12px;border-top:1px solid #ddd}small{font-size:12px}.notice{font-size:12px;color:#586473;background:#e9edf1;padding:9px;border-radius:6px;margin:0 0 12px} [hidden]{display:none!important}</style><body><section id="login" style="min-height:100dvh;padding:40px 24px;display:flex;flex-direction:column;justify-content:center;color:white;gap:20px"><h1 style="color:#c4eb42;font-size:36px">Yettel.Bank</h1><h2>DEMO – prezentaciona aplikacija</h2><p>Interaktivni koncept kartica. Nije povezan sa bankom i ne traži pristupne podatke.</p><button id="enter" style="background:#c4eb42;color:#14283e;border-radius:12px;padding:16px;font-weight:bold">Prijavi se</button></section><div id="app" hidden><header><button id="back" hidden style="color:inherit">‹ Nazad</button><h2 id="title">Kartice</h2><div id="account" style="border:1px solid #c4eb42;border-radius:9px;padding:15px">RAČUN <b style="float:right">0,64 RSD</b><p style="color:white;margin-bottom:0">115-••••••••••••-13</p></div></header><main><section id="list"><h3>Moje kartice</h3><button class="row" data-i="0"><span class="mini green">Yettel.Bank<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>5574 **** **** 6565<br>31.10.2030.<br>Aktivna</span></button><button class="row" data-i="1"><span class="mini blue">Yettel.Bank<br>DinaCard</span><span>MARGARETA KOSTUR<br>9891 **** **** 6119<br>31.10.2030.<br>Aktivna</span></button><button class="row" data-i="2"><span class="mini black">Yettel.Bank<br>Credit<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>Mastercard kreditna<br>5574 **** **** 4827<br>Odobrena – čeka aktivaciju<br><small>Simulacija</small></span></button></section><section id="detail" hidden><div id="card" class="card black"><div><span class="badge" id="status">Odobrena – čeka aktivaciju</span><b style="float:right">Yettel.Bank</b></div><div><small id="type">Kreditna kartica</small><p id="number">5574 **** **** 4827</p>MARGARETA KOSTUR <span class="mc"><i></i><i></i></span></div></div><div id="credit"><div class="panel">Kreditni limit <small>· simulacija</small><br><strong style="font-size:25px">360.000,00 RSD</strong></div><div class="panel">Raspoloživo za korišćenje<br><b>0,00 RSD</b></div></div><div class="actions"><span><span class="circle">PIN</span>Promeni PIN</span><span><span class="circle">▣</span>Blokiraj karticu</span><span><span class="circle">↻</span>Zameni karticu</span><button id="info"><span class="circle">◎</span>Detalji kartice</button></div><b>Naziv kartice</b><p>MARGARETA KOSTUR</p><div class="panel">▤　Izmeni limit</div><div class="panel">⌖　Najbliži bankomat</div><p id="msg" aria-live="polite"></p></section></main><nav><span>Pregled</span><span>Yettel Sve</span><span>Plati</span><button id="home">Kartice <small style="color:#777">Demo</small></button><button id="logout">Izlaz</button></nav></div><script>const q=id=>document.getElementById(id);q("enter").onclick=()=>{q("login").hidden=true;q("app").hidden=false};q("logout").onclick=()=>{home();q("app").hidden=true;q("login").hidden=false};let i=0;function home(){q('list').hidden=false;q('detail').hidden=true;q('back').hidden=true;q('account').hidden=false;q('title').textContent='Kartice'}document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{i=+b.dataset.i;q('list').hidden=true;q('detail').hidden=false;q('back').hidden=false;q('account').hidden=true;q('title').textContent=['Moja Mastercard debitna','Moja DinaCard debitna','Moja Mastercard kreditna'][i];q('card').className='card '+['green','blue','black'][i];q('status').textContent=i===2?'Odobrena – čeka aktivaciju':'Aktivna';q('type').textContent=i===2?'Kreditna kartica':'Debitna kartica';q('number').textContent=['5574 **** **** 6565','9891 **** **** 6119','5574 **** **** 4827'][i];q('credit').hidden=i!==2;q('msg').textContent=''});q('home').onclick=q('back').onclick=home;q('info').onclick=()=>q('msg').textContent='Demo: '+(i===2?'Kartica nije dostupna pre aktivacije.':'Testna debitna kartica.');if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});</script></body></html>
+<!doctype html>
+<html lang="sr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14283e">
+<link rel="manifest" href="manifest.json">
+<title>Kartice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#14283e;font:16px Arial,sans-serif;color:#344154}
+header{padding:18px 18px;color:#c4eb42}
+h2{margin:12px 0}
+main{background:#fafafa;border-radius:22px 22px 0 0;padding:20px;min-height:64vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.row{display:flex;gap:14px;text-align:left;width:100%;padding:18px 0;align-items:center}
+.mini{width:90px;height:56px;border-radius:5px;padding:7px;font-size:10px;flex-shrink:0}
+.green{background:#b5e900}
+.blue{background:#bedce5}
+.black{background:linear-gradient(130deg,#383b40,#101114);color:#fff}
+.card{border-radius:12px;padding:20px;aspect-ratio:1.65;display:flex;flex-direction:column;justify-content:space-between}
+.mc{display:inline-block;float:right}
+.mc i{display:inline-block;width:22px;height:22px;border-radius:50%;background:#eb4936}
+.mc i+i{background:#f5a124;margin-left:-9px;opacity:.9}
+.badge{font-size:12px;background:#d9edac;color:#283c25;padding:6px;border-radius:5px;display:inline-block}
+.panel{padding:16px 0;border-bottom:1px solid #ddd}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px;margin:20px 0}
+.circle{display:grid;place-items:center;background:#35465a;color:#c4eb42;border-radius:50%;width:44px;height:44px;margin:0 auto 8px}
+nav{background:#fafafa;display:flex;justify-content:space-around;padding:16px 4px;font-size:12px;border-top:1px solid #ddd}
+small{font-size:12px}
+.notice{font-size:12px;color:#586473;background:#e9edf1;padding:9px;border-radius:6px;margin:0 0 12px}
+[hidden]{display:none!important}
+</style>
+<body>
+<section id="login" style="min-height:100dvh;padding:40px 24px;display:flex;flex-direction:column;justify-content:center;color:white;gap:20px">
+<h1 style="color:#c4eb42;font-size:36px">Yettel.Bank</h1>
+<h2>Prezentaciona aplikacija</h2>
+<p>Interaktivni koncept kartica. Nije povezan sa bankom i ne traži pristupne podatke.</p>
+<button id="enter" style="background:#c4eb42;color:#14283e;border-radius:12px;padding:16px;font-weight:bold">Prijavi se</button>
+</section>
+<div id="app" hidden>
+<header>
+<button id="back" hidden style="color:inherit">‹ Nazad</button>
+<h2 id="title">Kartice</h2>
+<div id="account" style="border:1px solid #c4eb42;border-radius:9px;padding:15px">RAČUN <b style="float:right">0,64 RSD</b><p style="color:white;margin-bottom:0">115-••••••••••••-13</p></div>
+</header>
+<main>
+<section id="list">
+<h3>Moje kartice</h3>
+<button class="row" data-i="0"><span class="mini green">Yettel.Bank<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>5574 **** **** 6565<br>31.10.2030.<br>Aktivna</span></button>
+<button class="row" data-i="1"><span class="mini blue">Yettel.Bank<br>DinaCard</span><span>MARGARETA KOSTUR<br>9891 **** **** 6119<br>31.10.2030.<br>Aktivna</span></button>
+<button class="row" data-i="2"><span class="mini black">Yettel.Bank<br>Credit<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>Mastercard kreditna<br>5574 **** **** 4827<br>Odobrena – čeka aktivaciju</span></button>
+</section>
+<section id="detail" hidden>
+<div id="card" class="card black">
+<div><span class="badge" id="status">Odobrena – čeka aktivaciju</span><b style="float:right">Yettel.Bank</b></div>
+<div><small id="type">Kreditna kartica</small><p id="number">5574 **** **** 4827</p>MARGARETA KOSTUR <span class="mc"><i></i><i></i></span></div>
+</div>
+<div id="credit">
+<div class="panel">Kreditni limit<br><strong style="font-size:25px">360.000,00 RSD</strong></div>
+<div class="panel">Raspoloživo za korišćenje<br><b>0,00 RSD</b></div>
+</div>
+<div class="actions">
+<span><span class="circle">PIN</span>Promeni PIN</span>
+<span><span class="circle">▣</span>Blokiraj karticu</span>
+<span><span class="circle">↻</span>Zameni karticu</span>
+<button id="info"><span class="circle">◎</span>Detalji kartice</button>
+</div>
+<b>Naziv kartice</b>
+<p>MARGARETA KOSTUR</p>
+<div class="panel">▤ Izmeni limit</div>
+<div class="panel">⌖ Najbliži bankomat</div>
+<p id="msg" aria-live="polite"></p>
+</section>
+</main>
+<nav>
+<span>Pregled</span>
+<span>Yettel Sve</span>
+<span>Plati</span>
+<button id="home">Kartice</button>
+<button id="logout">Izlaz</button>
+</nav>
+</div>
+<script>
+const q=id=>document.getElementById(id);
+q("enter").onclick=()=>{q("login").hidden=true;q("app").hidden=false};
+q("logout").onclick=()=>{home();q("app").hidden=true;q("login").hidden=false};
+let i=0;
+function home(){q('list').hidden=false;q('detail').hidden=true;q('back').hidden=true;q('account').hidden=false;q('title').textContent='Kartice'}
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+i=+b.dataset.i;
+q('list').hidden=true;
+q('detail').hidden=false;
+q('back').hidden=false;
+q('account').hidden=true;
+q('title').textContent=['Moja Mastercard debitna','Moja DinaCard debitna','Moja Mastercard kreditna'][i];
+q('card').className='card '+['green','blue','black'][i];
+q('status').textContent=i===2?'Odobrena – čeka aktivaciju':'Aktivna';
+q('type').textContent=i===2?'Kreditna kartica':'Debitna kartica';
+q('number').textContent=['5574 **** **** 6565','9891 **** **** 6119','5574 **** **** 4827'][i];
+q('credit').hidden=i!==2;
+q('msg').textContent=''
+});
+q('home').onclick=q('back').onclick=home;
+q('info').onclick=()=>q('msg').textContent=(i===2?'Kartica nije dostupna pre aktivacije.':'Testna debitna kartica.');
+if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
