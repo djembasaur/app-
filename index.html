@@ -54,14 +54,14 @@ small{font-size:12px}
 <h3>Moje kartice</h3>
 <button class="row" data-i="0"><span class="mini green">Yettel.Bank<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>5574 **** **** 6565<br>31.10.2030.<br>Aktivna</span></button>
 <button class="row" data-i="1"><span class="mini blue">Yettel.Bank<br>DinaCard</span><span>MARGARETA KOSTUR<br>9891 **** **** 6119<br>31.10.2030.<br>Aktivna</span></button>
-<button class="row" data-i="2"><span class="mini black">Yettel.Bank<br>Credit<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>Mastercard kreditna<br>5574 1234 5678 4827<br>CVV2: 011 | Važi do: 12/2030<br>Processing card data</span></button>
+<button class="row" data-i="2"><span class="mini black">Yettel.Bank<br>Credit<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>Mastercard kreditna<br>5574 8291 4063 4827<br>CVV2: 011 | Važi do: 12/2030<br>Processing card data</span></button>
 </section>
 <section id="detail" hidden>
 <div id="card" class="card black">
 <div><span class="badge" id="status">Processing card data</span><b style="float:right">Yettel.Bank</b></div>
 <div>
 <small id="type">Kreditna kartica</small>
-<p id="number">5574 1234 5678 4827</p>
+<p id="number">5574 8291 4063 4827</p>
 <div style="display:flex;gap:16px;align-items:flex-end;margin-top:2px">
 <div><span class="cvv-label">CVV2</span><br><span class="cvv-val" id="cvv">011</span></div>
 <div><span class="cvv-label">VAŽI DO</span><br><span class="cvv-val" id="expiry">12/2030</span></div>
@@ -122,7 +122,7 @@ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
   q('card').className='card '+['green','blue','black'][i];
   q('status').textContent=i===2?'Processing card data':'Aktivna';
   q('type').textContent=i===2?'Kreditna kartica':'Debitna kartica';
-  q('number').textContent=['5574 **** **** 6565','9891 **** **** 6119','5574 1234 5678 4827'][i];
+  q('number').textContent=['5574 **** **** 6565','9891 **** **** 6119','5574 8291 4063 4827'][i];
   q('cvv').textContent=i===2?'011':'';
   q('expiry').textContent=i===2?'12/2030':'';
   q('credit').hidden=i!==2;
