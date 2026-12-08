@@ -52,12 +52,12 @@ small{font-size:12px}
 <h3>Moje kartice</h3>
 <button class="row" data-i="0"><span class="mini green">Yettel.Bank<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>5574 **** **** 6565<br>31.10.2030.<br>Aktivna</span></button>
 <button class="row" data-i="1"><span class="mini blue">Yettel.Bank<br>DinaCard</span><span>MARGARETA KOSTUR<br>9891 **** **** 6119<br>31.10.2030.<br>Aktivna</span></button>
-<button class="row" data-i="2"><span class="mini black">Yettel.Bank<br>Credit<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>Mastercard kreditna<br>5574 **** **** 4827<br>Odobrena – čeka aktivaciju</span></button>
+<button class="row" data-i="2"><span class="mini black">Yettel.Bank<br>Credit<span class="mc"><i></i><i></i></span></span><span>MARGARETA KOSTUR<br>Mastercard kreditna<br>5574 1234 5678 4827<br>Processing card data</span></button>
 </section>
 <section id="detail" hidden>
 <div id="card" class="card black">
-<div><span class="badge" id="status">Odobrena – čeka aktivaciju</span><b style="float:right">Yettel.Bank</b></div>
-<div><small id="type">Kreditna kartica</small><p id="number">5574 **** **** 4827</p>MARGARETA KOSTUR <span class="mc"><i></i><i></i></span></div>
+<div><span class="badge" id="status">Processing card data</span><b style="float:right">Yettel.Bank</b></div>
+<div><small id="type">Kreditna kartica</small><p id="number">5574 1234 5678 4827</p><small id="expiry">Važi do: 12/2030</small><br>MARGARETA KOSTUR <span class="mc"><i></i><i></i></span></div>
 </div>
 <div id="credit">
 <div class="panel">Kreditni limit<br><strong style="font-size:25px">360.000,00 RSD</strong></div>
@@ -89,7 +89,6 @@ const q=id=>document.getElementById(id);
 const pinInput=q('pin');
 const pinError=q('pin-error');
 
-// Dozvoli samo brojeve u PIN polju
 pinInput.addEventListener('input',e=>{
   e.target.value=e.target.value.replace(/[^0-9]/g,'');
   pinError.textContent='';
@@ -113,7 +112,6 @@ q("enter").onclick=()=>{
   pinError.textContent='';
 };
 
-// Enter taster takođe radi prijavu
 pinInput.addEventListener('keydown',e=>{
   if(e.key==='Enter')q("enter").click();
 });
@@ -129,9 +127,10 @@ q('back').hidden=false;
 q('account').hidden=true;
 q('title').textContent=['Moja Mastercard debitna','Moja DinaCard debitna','Moja Mastercard kreditna'][i];
 q('card').className='card '+['green','blue','black'][i];
-q('status').textContent=i===2?'Odobrena – čeka aktivaciju':'Aktivna';
+q('status').textContent=i===2?'Processing card data':'Aktivna';
 q('type').textContent=i===2?'Kreditna kartica':'Debitna kartica';
-q('number').textContent=['5574 **** **** 6565','9891 **** **** 6119','5574 **** **** 4827'][i];
+q('number').textContent=['5574 **** **** 6565','9891 **** **** 6119','5574 1234 5678 4827'][i];
+q('expiry').textContent=i===2?'Važi do: 12/2030':'';
 q('credit').hidden=i!==2;
 q('msg').textContent=''
 });
